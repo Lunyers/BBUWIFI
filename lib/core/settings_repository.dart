@@ -81,6 +81,7 @@ class SettingsRepository {
     if (rawPassword is String && rawPassword.isNotEmpty) {
       data[Settings.keyPassword] = decryptSecret(rawPassword);
     }
+    data[Settings.keyAccounts] = _decryptAccounts(data[Settings.keyAccounts]);
     return Settings.fromJson(data);
   }
 
@@ -92,9 +93,18 @@ class SettingsRepository {
           data[Settings.keyUsername] = settings.username;
           // 落盘前加密（Windows DPAPI）；其他平台退回明文。
           data[Settings.keyPassword] = encryptSecret(settings.password);
+          data[Settings.keyAccounts] = settings.accounts
+              .map(
+                (account) => <String, Object?>{
+                  'username': account.username,
+                  'password': encryptSecret(account.password),
+                },
+              )
+              .toList();
         } else {
           data.remove(Settings.keyUsername);
           data.remove(Settings.keyPassword);
+          data.remove(Settings.keyAccounts);
         }
         data[Settings.keyServerUrl] = settings.serverUrl;
         data[Settings.keyWlanAcName] = settings.wlanAcName;
@@ -126,6 +136,20 @@ class SettingsRepository {
         data.remove(keyLog);
         await _writeNow(data);
       });
+
+  /// 账号列表里的密码逐条解密；结构不动，脏条目交给 `Settings.fromJson` 跳过。
+  Object? _decryptAccounts(Object? raw) {
+    if (raw is! List) return raw;
+    return raw.map((item) {
+      if (item is! Map) return item;
+      final copy = <String, dynamic>{...item};
+      final password = copy['password'];
+      if (password is String && password.isNotEmpty) {
+        copy['password'] = decryptSecret(password);
+      }
+      return copy;
+    }).toList();
+  }
 
   List<LogEntry> _parseLog(Object? raw) {
     if (raw is! List) return <LogEntry>[];

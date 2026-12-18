@@ -1,5 +1,6 @@
 import '../enum/app_color_style.dart';
 import '../enum/app_theme_mode.dart';
+import 'account_entry.dart';
 import 'device_profile.dart';
 
 /// 本机保存的登录、网络与外观设置。
@@ -10,6 +11,7 @@ class Settings {
   const Settings({
     this.username = '',
     this.password = '',
+    this.accounts = const <AccountEntry>[],
     this.serverUrl = 'http://100.100.9.2',
     this.wlanAcName = 'GiWiFi_lnsfHG',
     this.profileId = 'pc',
@@ -25,8 +27,12 @@ class Settings {
   /// `models/` 不引用 `ui/`，因此这里用字面量。
   static const int defaultSeedColor = 0xFF007AFF;
 
+  /// 最多保留的账号数：再多就该自己去删，避免配置文件被账号列表撑大。
+  static const int maxAccounts = 20;
+
   static const String keyUsername = 'username';
   static const String keyPassword = 'password';
+  static const String keyAccounts = 'accounts';
   static const String keyServerUrl = 'server_url';
   static const String keyWlanAcName = 'wlan_ac_name';
   static const String keyProfileId = 'profile_id';
@@ -39,6 +45,9 @@ class Settings {
 
   final String username;
   final String password;
+
+  /// 已保存的账号列表，含当前账号（保存时会自动并入）。
+  final List<AccountEntry> accounts;
   final String serverUrl;
   final String wlanAcName;
   final String profileId;
@@ -64,6 +73,7 @@ class Settings {
   Settings copyWith({
     String? username,
     String? password,
+    List<AccountEntry>? accounts,
     String? serverUrl,
     String? wlanAcName,
     String? profileId,
@@ -77,6 +87,7 @@ class Settings {
     return Settings(
       username: username ?? this.username,
       password: password ?? this.password,
+      accounts: accounts ?? this.accounts,
       serverUrl: serverUrl ?? this.serverUrl,
       wlanAcName: wlanAcName ?? this.wlanAcName,
       profileId: profileId ?? this.profileId,
@@ -92,6 +103,7 @@ class Settings {
   Map<String, Object?> toJson() => <String, Object?>{
         keyUsername: username,
         keyPassword: password,
+        keyAccounts: accounts.map((a) => a.toJson()).toList(),
         keyServerUrl: serverUrl,
         keyWlanAcName: wlanAcName,
         keyProfileId: profileId,
@@ -129,9 +141,19 @@ class Settings {
         ? rawSeed
         : defaultSeedColor;
 
+    final username = readString(keyUsername, '');
+    final password = readString(keyPassword, '');
+    final accounts = _readAccounts(json[keyAccounts]);
+    // 旧配置没有账号列表：把当前账号补进去，界面才有的可选。
+    if (username.isNotEmpty &&
+        !accounts.any((entry) => entry.username == username)) {
+      accounts.insert(0, AccountEntry(username: username, password: password));
+    }
+
     return Settings(
-      username: readString(keyUsername, ''),
-      password: readString(keyPassword, ''),
+      username: username,
+      password: password,
+      accounts: List<AccountEntry>.unmodifiable(accounts),
       serverUrl: readString(keyServerUrl, 'http://100.100.9.2'),
       wlanAcName: readString(keyWlanAcName, 'GiWiFi_lnsfHG'),
       profileId: readString(keyProfileId, 'pc'),
@@ -150,5 +172,21 @@ class Settings {
       ),
       pureBlack: readBool(keyPureBlack, false),
     );
+  }
+
+  /// 账号列表解析：跳过脏条目、按账号去重、超出上限截断。
+  static List<AccountEntry> _readAccounts(Object? raw) {
+    if (raw is! List) return <AccountEntry>[];
+    final result = <AccountEntry>[];
+    for (final item in raw) {
+      final entry = AccountEntry.tryParse(item);
+      if (entry == null) continue;
+      if (result.any((existing) => existing.username == entry.username)) {
+        continue;
+      }
+      result.add(entry);
+      if (result.length >= maxAccounts) break;
+    }
+    return result;
   }
 }

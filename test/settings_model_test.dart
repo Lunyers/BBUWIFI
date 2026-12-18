@@ -26,6 +26,39 @@ void main() {
     expect(preset.profile.userAgent, contains('iPad'));
   });
 
+  test('账号列表：跳过脏条目、按账号去重、并入当前账号', () {
+    final parsed = Settings.fromJson(const <String, Object?>{
+      'username': 'u2',
+      'password': 'p2',
+      'accounts': <Object?>[
+        <String, Object?>{'username': 'u1', 'password': 'p1'},
+        <String, Object?>{'username': 'u1', 'password': 'dup'},
+        <String, Object?>{'username': ''},
+        'oops',
+        <String, Object?>{'username': 'u2', 'password': 'p2'},
+      ],
+    });
+    expect(parsed.accounts.map((a) => a.username), <String>['u1', 'u2']);
+    expect(parsed.accounts.first.password, 'p1');
+
+    // 旧配置没有 accounts：把当前账号补进去，界面才有的可选。
+    final legacy = Settings.fromJson(const <String, Object?>{
+      'username': 'u9',
+      'password': 'p9',
+    });
+    expect(legacy.accounts.single.username, 'u9');
+    expect(legacy.accounts.single.password, 'p9');
+  });
+
+  test('账号列表超过上限时截断', () {
+    final raw = <Object?>[
+      for (var i = 0; i < Settings.maxAccounts + 5; i++)
+        <String, Object?>{'username': 'u$i', 'password': 'p'},
+    ];
+    final parsed = Settings.fromJson(<String, Object?>{'accounts': raw});
+    expect(parsed.accounts, hasLength(Settings.maxAccounts));
+  });
+
   test('外观字段缺省与脏值回落默认', () {
     final fallback = Settings.fromJson(const <String, Object?>{});
     expect(fallback.themeMode, AppThemeMode.system);

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:bbuwifi/core/settings_repository.dart';
+import 'package:bbuwifi/models/account_entry.dart';
 import 'package:bbuwifi/models/log_entry.dart';
 import 'package:bbuwifi/models/settings.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -145,6 +146,37 @@ void main() {
     );
     final repo = SettingsRepository(configDirOverride: dir.path);
     expect(await repo.loadLog(), isEmpty);
+  });
+
+  test('账号列表：密码逐条加密落盘，读取还原；不记住时整表清除', () async {
+    final repo = SettingsRepository(configDirOverride: dir.path);
+    await repo.save(
+      const Settings(
+        username: 'u1',
+        password: 'p1',
+        accounts: <AccountEntry>[
+          AccountEntry(username: 'u1', password: 'p1'),
+          AccountEntry(username: 'u2', password: 'p2'),
+        ],
+      ),
+    );
+
+    final raw =
+        jsonDecode(await settingsFile().readAsString()) as Map<String, dynamic>;
+    final stored = (raw[Settings.keyAccounts] as List).cast<Map>();
+    if (Platform.isWindows) {
+      expect('${stored.first['password']}', startsWith('dpapi:'));
+    }
+
+    final loaded = await repo.load();
+    expect(loaded.accounts.map((a) => a.username), <String>['u1', 'u2']);
+    expect(loaded.accounts.last.password, 'p2');
+
+    await repo
+        .save(const Settings(username: 'u1', password: 'p1', remember: false));
+    final cleared =
+        jsonDecode(await settingsFile().readAsString()) as Map<String, dynamic>;
+    expect(cleared.containsKey(Settings.keyAccounts), isFalse);
   });
 
   test('记住密码时落盘的不是明文，读取仍能还原', () async {
