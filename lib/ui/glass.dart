@@ -1,3 +1,4 @@
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -209,10 +210,14 @@ class GlassPanel extends StatelessWidget {
 
 /// 页面背后的光场：玻璃要有东西可以折射。
 ///
-/// 只在页面上铺两三团低强度光晕（主色 + 中性白），不是装饰色块：
-/// 强度上限 12%，没有它玻璃就是一块死板的半透明。
+/// 有桌面壁纸时把壁纸原图铺满、大幅虚化并压一层底色——等于把窗口后面的
+/// 画面搬进来做真实的「窗口背景模糊」，玻璃卡片再在其上二次模糊。
+/// 拿不到壁纸（测试、非 Windows、纯色）时退回低强度光晕，强度仍 ≤ 30%。
 class GlassBackdrop extends StatelessWidget {
-  const GlassBackdrop({super.key});
+  const GlassBackdrop({super.key, this.wallpaper});
+
+  /// 桌面壁纸原图；null 表示用兜底光晕。
+  final Uint8List? wallpaper;
 
   @override
   Widget build(BuildContext context) {
@@ -226,6 +231,34 @@ class GlassBackdrop extends StatelessWidget {
             scheme.onSurface.withValues(alpha: .09),
             scheme.surfaceContainerHighest,
           );
+
+    final bytes = wallpaper;
+    if (bytes != null) {
+      return IgnorePointer(
+        child: Stack(
+          fit: StackFit.expand,
+          children: <Widget>[
+            ColoredBox(color: base),
+            // 放大 1.2 倍再模糊，避免边缘透出没糊到的硬边。
+            Transform.scale(
+              scale: 1.2,
+              child: ImageFiltered(
+                imageFilter: ui.ImageFilter.blur(sigmaX: 42, sigmaY: 42),
+                child: Image.memory(
+                  bytes,
+                  fit: BoxFit.cover,
+                  gaplessPlayback: true,
+                  filterQuality: FilterQuality.low,
+                ),
+              ),
+            ),
+            ColoredBox(
+              color: scheme.surface.withValues(alpha: dark ? .60 : .70),
+            ),
+          ],
+        ),
+      );
+    }
 
     return IgnorePointer(
       child: Stack(

@@ -8,6 +8,15 @@ const Color kSeedBlue = Color(0xFF007AFF);
 /// 可选预设：原品牌金。
 const Color kSeedGold = Color(0xFFF3D223);
 
+/// 主操作填充色：深色主题的 `primary` 是 tone 80 的浅色，直接当按钮底色会发飘、
+/// 白字压不住；把亮度压到 0.42 取回同色相的饱和色，浅色主题原样返回。
+Color primaryFillFor(ColorScheme scheme) {
+  final primary = scheme.primary;
+  if (scheme.brightness != Brightness.dark) return primary;
+  final hsl = HSLColor.fromColor(primary);
+  return hsl.lightness > .42 ? hsl.withLightness(.42).toColor() : primary;
+}
+
 /// 在给定填充色上取可读的前景（勾选标记等）。
 Color onColorFor(Color color) =>
     color.computeLuminance() > .5 ? Colors.black : Colors.white;

@@ -19,6 +19,7 @@ class Settings {
     this.remember = true,
     this.themeMode = AppThemeMode.system,
     this.seedColor = defaultSeedColor,
+    this.wallpaperColor = true,
     this.colorStyle = AppColorStyle.vivid,
     this.pureBlack = false,
   });
@@ -40,6 +41,7 @@ class Settings {
   static const String keyRemember = 'remember';
   static const String keyThemeMode = 'theme_mode';
   static const String keySeedColor = 'seed_color';
+  static const String keyWallpaperColor = 'wallpaper_color';
   static const String keyColorStyle = 'color_style';
   static const String keyPureBlack = 'pure_black';
 
@@ -55,6 +57,9 @@ class Settings {
   final bool remember;
   final AppThemeMode themeMode;
   final int seedColor;
+
+  /// 是否从桌面壁纸取主题色（Monet 取色）；取不到时回落 [seedColor]。
+  final bool wallpaperColor;
   final AppColorStyle colorStyle;
   final bool pureBlack;
 
@@ -81,6 +86,7 @@ class Settings {
     bool? remember,
     AppThemeMode? themeMode,
     int? seedColor,
+    bool? wallpaperColor,
     AppColorStyle? colorStyle,
     bool? pureBlack,
   }) {
@@ -95,6 +101,7 @@ class Settings {
       remember: remember ?? this.remember,
       themeMode: themeMode ?? this.themeMode,
       seedColor: seedColor ?? this.seedColor,
+      wallpaperColor: wallpaperColor ?? this.wallpaperColor,
       colorStyle: colorStyle ?? this.colorStyle,
       pureBlack: pureBlack ?? this.pureBlack,
     );
@@ -111,6 +118,7 @@ class Settings {
         keyRemember: remember,
         keyThemeMode: themeMode.name,
         keySeedColor: seedColor,
+        keyWallpaperColor: wallpaperColor,
         keyColorStyle: colorStyle.name,
         keyPureBlack: pureBlack,
       };
@@ -165,6 +173,7 @@ class Settings {
         AppThemeMode.system,
       ),
       seedColor: seed,
+      wallpaperColor: readBool(keyWallpaperColor, true),
       colorStyle: readEnum(
         AppColorStyle.values,
         keyColorStyle,

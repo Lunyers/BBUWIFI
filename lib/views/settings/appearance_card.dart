@@ -16,10 +16,14 @@ class AppearanceCard extends StatelessWidget {
     super.key,
     required this.settings,
     required this.onUpdate,
+    this.wallpaperSeed,
   });
 
   final Settings settings;
   final Future<void> Function(Settings Function(Settings)) onUpdate;
+
+  /// 已经从桌面壁纸取到的主题色（没有就只显示开关状态）。
+  final int? wallpaperSeed;
 
   @override
   Widget build(BuildContext context) {
@@ -53,30 +57,54 @@ class AppearanceCard extends StatelessWidget {
             ),
           ),
           const SettingsDivider(),
-          SettingsLabeledWrap(
-            label: '主色',
-            child: Row(
-              children: [
-                _SeedDot(
-                  color: kSeedBlue,
-                  selected: settings.seedColor == kSeedBlue.toARGB32(),
-                  onTap: () => onUpdate(
-                    (current) => current.copyWith(
-                      seedColor: kSeedBlue.toARGB32(),
+          SettingRow(
+            title: '壁纸取色',
+            subtitle: '从桌面壁纸提取主题色（像安卓 Monet / iOS 壁纸着色）',
+            trailing: AppSwitch(
+              value: settings.wallpaperColor,
+              onChanged: (value) => onUpdate(
+                (current) => current.copyWith(wallpaperColor: value),
+              ),
+            ),
+          ),
+          const SettingsDivider(),
+          Opacity(
+            opacity: settings.wallpaperColor ? .45 : 1,
+            child: SettingsLabeledWrap(
+              label: settings.wallpaperColor ? '主色 · 壁纸取色时不用' : '主色',
+              child: Row(
+                children: [
+                  if (wallpaperSeed != null) ...[
+                    _SeedDot(
+                      color: Color(wallpaperSeed!),
+                      selected: settings.wallpaperColor,
+                      onTap: () => onUpdate(
+                        (current) => current.copyWith(wallpaperColor: true),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                  ],
+                  _SeedDot(
+                    color: kSeedBlue,
+                    selected: settings.seedColor == kSeedBlue.toARGB32(),
+                    onTap: () => onUpdate(
+                      (current) => current.copyWith(
+                        seedColor: kSeedBlue.toARGB32(),
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(width: 12),
-                _SeedDot(
-                  color: kSeedGold,
-                  selected: settings.seedColor == kSeedGold.toARGB32(),
-                  onTap: () => onUpdate(
-                    (current) => current.copyWith(
-                      seedColor: kSeedGold.toARGB32(),
+                  const SizedBox(width: 12),
+                  _SeedDot(
+                    color: kSeedGold,
+                    selected: settings.seedColor == kSeedGold.toARGB32(),
+                    onTap: () => onUpdate(
+                      (current) => current.copyWith(
+                        seedColor: kSeedGold.toARGB32(),
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
           const SettingsDivider(),

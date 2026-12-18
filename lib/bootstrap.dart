@@ -8,5 +8,6 @@ Future<void> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
   final controller = AppController.production();
   await controller.load();
+  await controller.loadWallpaperColor();
   runApp(GiWiFiApp(controller: controller));
 }

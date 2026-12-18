@@ -24,15 +24,14 @@ class PrimaryAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
     final dark = scheme.brightness == Brightness.dark;
+    final textTheme = Theme.of(context).textTheme;
     final enabled = onPressed != null;
     final shape = const RoundedSuperellipseBorder(
       borderRadius: BorderRadius.all(Radius.circular(AppCorner.lg)),
     );
-    // 深色主题的 primary 是浅色调（tone 80），直接当填充会发灰发飘；
-    // 取 inversePrimary（同一 seed 的 tone 40）做填充，才有饱和的主操作色。
-    final base = dark ? scheme.inversePrimary : scheme.primary;
+    // 主操作填充：深色压回同色相饱和色（primaryFillFor），浅色直接用 primary。
+    final base = primaryFillFor(scheme);
     final fill = base.withValues(alpha: enabled ? .90 : .40);
     final foreground = onColorFor(base);
 

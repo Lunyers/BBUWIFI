@@ -20,7 +20,13 @@ class GiWiFiApp extends StatelessWidget {
         listenable: controller.settings,
         builder: (context, _) {
           final settings = controller.settings.settings;
-          final seed = Color(settings.seedColor);
+          // 壁纸取色优先；取不到（测试环境、非 Windows、纯色壁纸）回落预设主色。
+          final extracted = controller.wallpaperSeed;
+          final seed = Color(
+            settings.wallpaperColor && extracted != null
+                ? extracted
+                : settings.seedColor,
+          );
           return MaterialApp(
             title: kAppName,
             debugShowCheckedModeBanner: false,

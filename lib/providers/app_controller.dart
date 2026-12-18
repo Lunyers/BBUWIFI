@@ -1,5 +1,8 @@
+import 'dart:typed_data';
+
 import 'package:flutter/foundation.dart';
 
+import '../core/platform/wallpaper.dart' as wallpaper;
 import '../core/settings_repository.dart';
 import 'auth_controller.dart';
 import 'log_controller.dart';
@@ -38,6 +41,24 @@ class AppController extends ChangeNotifier {
   Future<void> load() async {
     await settings.load();
     await logs.load();
+  }
+
+  int? _wallpaperSeed;
+  Uint8List? _wallpaperBytes;
+
+  /// 桌面壁纸取出的主题色；尚未取到或系统不支持时为 null。
+  int? get wallpaperSeed => _wallpaperSeed;
+
+  /// 桌面壁纸原图：给玻璃当背景层，等于把窗口后面的东西搬进画面再虚化。
+  Uint8List? get wallpaperBytes => _wallpaperBytes;
+
+  /// 读一次壁纸（原图 + 取色）。启动时调用；测试不调用，golden 才稳定。
+  Future<void> loadWallpaperColor() async {
+    final bytes = await wallpaper.wallpaperBytes();
+    final seed = bytes == null ? null : await wallpaper.wallpaperSeedColor();
+    if (bytes != null) _wallpaperBytes = bytes;
+    if (seed != null) _wallpaperSeed = seed;
+    if (bytes != null || seed != null) notifyListeners();
   }
 
   @override

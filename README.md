@@ -1,6 +1,6 @@
 # BBUWIFI
 
-蚌埠学院（BBU，`BBU-WiFi6`）校园网 GiWiFi 门户的第三方开源认证工具，支持设备类型伪装（PC 占平板/手机槽位）、换绑确认与自动重新认证。界面统一为液态玻璃风格。
+蚌埠学院（BBU，`BBU-WiFi6`）校园网 GiWiFi 门户的第三方开源认证工具，支持设备类型伪装（PC 占平板/手机槽位）、换绑确认、多账号切换与自动重新认证。界面为液态玻璃材质，主题色从桌面壁纸提取（Monet 取色），背景是虚化后的壁纸。
 
 > 与学校、校园网运营方、GiWiFi 及上游项目作者都没有隶属或官方合作关系。本项目基于
 > [zhnsanso/giwifi](https://github.com/zhnsanso/giwifi)（湖光校区适配）与
@@ -68,7 +68,10 @@ http://1.1.3.3/gportal/web/login?wlanuserip=<本机IP>&wlanacname=BBXYM8
 - 新增独立的“下线”按钮（只注销，不重新认证）。
 - 认证记录保留打码后的门户原始响应，方便排查；复制记录时一并带出。
 - Windows 下密码落盘改用 DPAPI 加密（`core/platform/secret_store.dart`，纯 `dart:ffi`）。
-- 界面统一为液态玻璃材质（`lib/ui/glass.dart`）。
+- 界面统一为液态玻璃材质（`lib/ui/glass.dart`）：卡片级 BackdropFilter + 1px 镜面描边，
+  背景直接渲染虚化后的桌面壁纸（`lib/core/platform/wallpaper.dart`），主页板块直角、按钮胶囊圆角。
+- 字体：Windows 用微软雅黑 UI（对齐 iOS 苹方观感，字重偏厚），Android 用系统 sans-serif-medium。
+- 多账号保存与切换、诊断日志、DPAPI 加密、独立下线（见上）。
 
 ## 功能
 
@@ -78,6 +81,8 @@ http://1.1.3.3/gportal/web/login?wlanuserip=<本机IP>&wlanacname=BBXYM8
 - 检测当前在线状态；已在线时可确认先下线再切换设备类型；也可单独下线。
 - 查看最近认证记录并清空日志。
 - 可选在本机记住账号密码（Windows 下加密保存）。
+- 多账号：设置页顶部胶囊一键切换，密码逐条加密；本次用于帮别人认证也方便。
+- 外观：壁纸取色（取不到时回落到预设主色）、浅色/深色/跟随系统、纯黑背景、四档色彩风格。
 
 ## 数据与安全
 

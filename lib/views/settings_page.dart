@@ -198,7 +198,11 @@ class _SettingsPageState extends State<SettingsPage> {
             server: _server,
             acName: _acName,
           ),
-          AppearanceCard(settings: _settings, onUpdate: _saveAppearance),
+          AppearanceCard(
+            settings: _settings,
+            onUpdate: _saveAppearance,
+            wallpaperSeed: _app.wallpaperSeed,
+          ),
           AboutCard(onOpenRepo: _openRepo),
         ],
       ),
