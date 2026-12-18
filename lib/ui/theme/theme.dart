@@ -27,7 +27,7 @@ ThemeData buildTheme({
   final text = buildTextTheme().apply(fontFamily: fontFamily);
   final dark = brightness == Brightness.dark;
   // 玻璃控件的默认填充：比卡片再实一点，保证按钮与输入框在玻璃上有边界。
-  final glassPill = Colors.white.withValues(alpha: dark ? .10 : .62);
+  final glassPill = Colors.white.withValues(alpha: dark ? .075 : .46);
   final glassHairline =
       (dark ? Colors.white : Colors.black).withValues(alpha: dark ? .10 : .06);
 

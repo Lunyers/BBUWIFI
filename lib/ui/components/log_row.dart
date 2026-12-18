@@ -50,8 +50,9 @@ class LogRow extends StatelessWidget {
               Expanded(
                 child: Text(
                   entry.message,
-                  style: AppTextStyle.footnote.copyWith(
+                  style: AppTextStyle.subheadline.copyWith(
                     color: scheme.onSurface,
+                    fontWeight: FontWeight.w500,
                   ),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,

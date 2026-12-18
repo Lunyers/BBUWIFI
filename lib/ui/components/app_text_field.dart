@@ -33,7 +33,7 @@ class AppTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final style = (monospace ? AppTextStyle.mono : AppTextStyle.subheadline)
+    final style = (monospace ? AppTextStyle.mono : AppTextStyle.callout)
         .copyWith(color: enabled ? scheme.onSurface : scheme.onSurfaceVariant);
 
     return TextField(

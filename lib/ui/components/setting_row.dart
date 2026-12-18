@@ -36,8 +36,9 @@ class SettingRow extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: AppTextStyle.subheadline.copyWith(
+                  style: AppTextStyle.callout.copyWith(
                     color: scheme.onSurface,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
                 if (subtitle != null) ...[

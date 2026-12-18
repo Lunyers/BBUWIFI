@@ -58,16 +58,16 @@ abstract final class AppTextStyle {
 
   static const TextStyle subheadline = TextStyle(fontSize: 15, height: 1.33);
 
-  static const TextStyle footnote = TextStyle(fontSize: 13, height: 1.38);
+  static const TextStyle footnote = TextStyle(fontSize: 14, height: 1.40);
 
-  static const TextStyle caption1 = TextStyle(fontSize: 12, height: 1.33);
+  static const TextStyle caption1 = TextStyle(fontSize: 13, height: 1.33);
 
-  static const TextStyle caption2 = TextStyle(fontSize: 11, height: 1.18);
+  static const TextStyle caption2 = TextStyle(fontSize: 12, height: 1.20);
 
   /// 等宽正文（日志消息）。
   static const TextStyle mono = TextStyle(
     fontFamily: kMonoFontFamily,
-    fontSize: 13,
+    fontSize: 14,
     height: 1.38,
     fontFeatures: <FontFeature>[FontFeature.tabularFigures()],
   );
@@ -75,7 +75,7 @@ abstract final class AppTextStyle {
   /// 等宽小字（时间戳、计数）。
   static const TextStyle monoSmall = TextStyle(
     fontFamily: kMonoFontFamily,
-    fontSize: 11,
+    fontSize: 12,
     height: 1.27,
     fontFeatures: <FontFeature>[FontFeature.tabularFigures()],
   );

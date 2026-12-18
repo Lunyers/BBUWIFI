@@ -77,9 +77,11 @@ void main() {
   });
 
   group('字体与形状', () {
-    test('页面标题 24，脚注 13，等宽字体固定', () {
+    test('页面标题 24，脚注 14，等宽字体固定', () {
       expect(AppTextStyle.pageTitle.fontSize, 24);
-      expect(AppTextStyle.footnote.fontSize, 13);
+      expect(AppTextStyle.footnote.fontSize, 14);
+      expect(AppTextStyle.caption1.fontSize, 13);
+      expect(AppTextStyle.callout.fontSize, 16);
       expect(AppTextStyle.mono.fontFamily, kMonoFontFamily);
     });
 

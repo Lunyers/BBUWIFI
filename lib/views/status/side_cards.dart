@@ -50,7 +50,7 @@ class DeviceCard extends StatelessWidget {
                     Expanded(
                       child: Text(
                         profile.label,
-                        style: AppTextStyle.subheadline.copyWith(
+                        style: AppTextStyle.callout.copyWith(
                           color: scheme.onSurface,
                         ),
                       ),

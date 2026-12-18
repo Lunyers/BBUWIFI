@@ -6,6 +6,7 @@ abstract final class AppIcons {
   static const IconData settings = Icons.tune_rounded;
   static const IconData logs = Icons.history_rounded;
   static const IconData account = Icons.person_rounded;
+  static const IconData add = Icons.add_rounded;
   static const IconData devices = Icons.devices_rounded;
   static const IconData network = Icons.lan_rounded;
   static const IconData appearance = Icons.palette_rounded;
