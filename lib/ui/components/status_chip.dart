@@ -36,7 +36,11 @@ class StatusChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-        color: bg,
+        // 玻璃上的状态胶囊：底色半透明 + 同色细描边，避免一块死色压住玻璃质感。
+        color: bg.withValues(
+          alpha: scheme.brightness == Brightness.dark ? .40 : .60,
+        ),
+        border: Border.all(color: fg.withValues(alpha: .22)),
         borderRadius: const BorderRadius.all(Radius.circular(AppCorner.full)),
       ),
       child: Row(

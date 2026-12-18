@@ -56,7 +56,10 @@ class ResultBanner extends StatelessWidget {
         margin: const EdgeInsets.only(top: 12),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(
-          color: bg,
+          color: bg.withValues(
+            alpha: scheme.brightness == Brightness.dark ? .36 : .58,
+          ),
+          border: Border.all(color: fg.withValues(alpha: .20)),
           borderRadius: const BorderRadius.all(Radius.circular(AppCorner.md)),
         ),
         child: Row(

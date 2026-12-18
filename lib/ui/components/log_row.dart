@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../common/formatting.dart';
 import '../../models/log_entry.dart';
+import '../glass.dart';
 import '../surface.dart';
 import '../theme/color.dart';
 import '../theme/shape.dart';
@@ -83,7 +84,7 @@ class _DeviceChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
       decoration: BoxDecoration(
-        color: scheme.surfaceOf(SurfaceLevel.inset),
+        color: GlassSpec.of(context, SurfaceLevel.inset).fillColor,
         borderRadius: const BorderRadius.all(Radius.circular(AppCorner.sm)),
       ),
       child: Text(
@@ -121,7 +122,7 @@ class EmptyState extends StatelessWidget {
             width: 56,
             height: 56,
             decoration: BoxDecoration(
-              color: scheme.surfaceOf(SurfaceLevel.inset),
+              color: GlassSpec.of(context, SurfaceLevel.inset).fillColor,
               shape: BoxShape.circle,
             ),
             child: Icon(icon, color: scheme.onSurfaceVariant, size: 26),

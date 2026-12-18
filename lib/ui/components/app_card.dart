@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../glass.dart';
 import '../surface.dart';
 import '../theme/shape.dart';
 import '../theme/typography.dart';
 
-/// 内容卡片：`card` 层填充 + 超椭圆，可按压。
+/// 内容卡片：液态玻璃面板（超椭圆 + 模糊 + 高光描边），可按压。
 class AppCard extends StatelessWidget {
   const AppCard({
     super.key,
@@ -23,20 +24,17 @@ class AppCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     final wide = MediaQuery.sizeOf(context).width > 600;
     final r = radius ?? (wide ? CardCorner.desktop : CardCorner.mobile);
 
     return SurfaceScope(
       level: level,
-      child: Material(
-        color: scheme.surfaceOf(level),
-        borderRadius: BorderRadius.all(Radius.circular(r)),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(padding: padding, child: child),
-        ),
+      child: GlassPanel(
+        level: level,
+        radius: r,
+        padding: padding,
+        onTap: onTap,
+        child: child,
       ),
     );
   }

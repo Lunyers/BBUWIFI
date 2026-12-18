@@ -143,7 +143,9 @@ class StatusHero extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             decoration: BoxDecoration(
-              color: AppPalette.of(context).warningContainer,
+              color: AppPalette.of(context).warningContainer.withValues(
+                    alpha: scheme.brightness == Brightness.dark ? .38 : .60,
+                  ),
               borderRadius:
                   const BorderRadius.all(Radius.circular(AppCorner.md)),
             ),

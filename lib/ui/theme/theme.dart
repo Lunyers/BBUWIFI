@@ -25,6 +25,11 @@ ThemeData buildTheme({
   );
   final outline = scheme.outlineVariant;
   final text = buildTextTheme().apply(fontFamily: fontFamily);
+  final dark = brightness == Brightness.dark;
+  // 玻璃控件的默认填充：比卡片再实一点，保证按钮与输入框在玻璃上有边界。
+  final glassPill = Colors.white.withValues(alpha: dark ? .10 : .62);
+  final glassHairline =
+      (dark ? Colors.white : Colors.black).withValues(alpha: dark ? .10 : .06);
 
   return ThemeData(
     useMaterial3: true,
@@ -45,15 +50,17 @@ ThemeData buildTheme({
       shape: AppShape.radius(CardCorner.desktop),
     ),
     dialogTheme: DialogThemeData(
-      backgroundColor: scheme.surfaceOf(SurfaceLevel.card),
+      backgroundColor: Colors.transparent,
       surfaceTintColor: Colors.transparent,
+      elevation: 0,
       shape: AppShape.radius(AppCorner.alert),
       titleTextStyle: text.titleLarge?.copyWith(color: scheme.onSurface),
       contentTextStyle:
           text.titleSmall?.copyWith(color: scheme.onSurfaceVariant),
     ),
     inputDecorationTheme: InputDecorationTheme(
-      filled: false,
+      filled: true,
+      fillColor: glassPill,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       hintStyle: text.titleSmall?.copyWith(
         color: scheme.onSurfaceVariant.withValues(alpha: .55),
@@ -71,6 +78,12 @@ ThemeData buildTheme({
         shape: AppShape.pill,
         minimumSize: const Size(0, 48),
         padding: const EdgeInsets.symmetric(horizontal: 20),
+        // 与 `PrimaryAction` 同一套主操作色：深色取 inversePrimary，
+        // 否则 material 的 tone 80 浅底会发飘。
+        backgroundColor: dark ? scheme.inversePrimary : scheme.primary,
+        foregroundColor: onColorFor(
+          dark ? scheme.inversePrimary : scheme.primary,
+        ),
         textStyle: text.titleSmall?.copyWith(fontWeight: FontWeight.w600),
       ),
     ),
@@ -79,7 +92,8 @@ ThemeData buildTheme({
         shape: AppShape.pill,
         minimumSize: const Size(0, 48),
         padding: const EdgeInsets.symmetric(horizontal: 20),
-        side: BorderSide(color: scheme.divider),
+        backgroundColor: glassPill,
+        side: BorderSide(color: glassHairline),
         textStyle: text.titleSmall?.copyWith(fontWeight: FontWeight.w600),
       ),
     ),
@@ -103,15 +117,16 @@ ThemeData buildTheme({
     ),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
-      backgroundColor: scheme.surfaceOf(SurfaceLevel.block),
+      backgroundColor: Colors.white.withValues(alpha: dark ? .14 : .82),
       contentTextStyle: text.titleSmall?.copyWith(color: scheme.onSurface),
       shape: AppShape.radius(AppCorner.md),
     ),
     navigationBarTheme: NavigationBarThemeData(
       height: 64,
-      backgroundColor: scheme.chromeSurface,
+      backgroundColor: Colors.transparent,
       surfaceTintColor: Colors.transparent,
-      indicatorColor: scheme.surfaceOf(SurfaceLevel.inset),
+      elevation: 0,
+      indicatorColor: Colors.white.withValues(alpha: dark ? .14 : .70),
       labelTextStyle: WidgetStatePropertyAll<TextStyle>(
         text.labelMedium!.copyWith(fontWeight: FontWeight.w500),
       ),

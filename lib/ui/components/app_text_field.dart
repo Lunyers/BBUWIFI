@@ -49,6 +49,7 @@ class AppTextField extends StatelessWidget {
         hintText: hint,
         suffixIcon: suffix,
         isDense: bare,
+        filled: !bare,
         contentPadding: bare
             ? const EdgeInsets.symmetric(horizontal: 2, vertical: 8)
             : null,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../providers/app_scope.dart';
+import '../../ui/glass.dart';
 import '../logs_page.dart';
 import '../settings_page.dart';
 import '../status_page.dart';
@@ -45,7 +46,11 @@ class _AppShellState extends State<AppShell> {
 
     if (mobile) {
       return Scaffold(
-        body: pages,
+        backgroundColor: Colors.transparent,
+        body: Stack(
+          fit: StackFit.expand,
+          children: <Widget>[const GlassBackdrop(), pages],
+        ),
         bottomNavigationBar: AppBottomNav(
           selected: _page,
           onSelected: _select,
@@ -54,14 +59,21 @@ class _AppShellState extends State<AppShell> {
     }
 
     return Scaffold(
-      body: Row(
-        children: [
-          AppSidebar(
-            compact: compact,
-            selected: _page,
-            onSelected: _select,
+      backgroundColor: Colors.transparent,
+      body: Stack(
+        fit: StackFit.expand,
+        children: <Widget>[
+          const GlassBackdrop(),
+          Row(
+            children: [
+              AppSidebar(
+                compact: compact,
+                selected: _page,
+                onSelected: _select,
+              ),
+              Expanded(child: pages),
+            ],
           ),
-          Expanded(child: pages),
         ],
       ),
     );

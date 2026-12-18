@@ -21,7 +21,7 @@
 - `.github/workflows/ci.yml` 是唯一 workflow：`version` 校验 tag 并生成版本号，`analyze` 含
   `dart format` 检查，`test` 在 Windows 跑全量用例，非 tag 的 push / PR 编译三平台 debug 版，
   `workflow_dispatch` 与 `v*` 标签构建四平台发布包（macOS 分 x64 / arm64），tag Release 先过全部校验。
-- `flutter analyze` 当前基线是 38 条 `material.dart` 弃用 info（每个 import 一条）；不要用 `ignore`
+- `flutter analyze` 当前基线是 39 条 `material.dart` 弃用 info（每个 import 一条）；不要用 `ignore`
   掩盖，也不要擅自迁移。
 
 ## 最高优先级规则
@@ -91,7 +91,7 @@ flutter test --update-goldens test/screenshot_test.dart   # 视觉规范变更�
 flutter analyze
 ```
 
-`flutter analyze` 的 `material.dart` 弃用 info 是已知基线（每个 import 一条，当前 38 条）；不要加
+`flutter analyze` 的 `material.dart` 弃用 info 是已知基线（每个 import 一条，当前 39 条）；不要加
 `// ignore`，也不要擅自引入 `material_ui`。
 
 新增逻辑至少覆盖：`Settings.fromJson` 缺字段/脏数据、仓储原子写与损坏恢复、
