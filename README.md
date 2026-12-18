@@ -1,6 +1,6 @@
 # BBUWIFI
 
-蚌埠学院校园网（`BBU-WiFi6`，GiWiFi 门户）的一键认证工具，Windows 与 Android 双端，使用 iPad UA 可让电脑占平板槽位。
+由于蚌埠学院校园网又贵又难用，适配了此项目可以多设备一起嫖一个人的校园网
 
 基于 [zhnsanso/giwifi](https://github.com/zhnsanso/giwifi)（MIT）改写：按蚌埠学院门户实测结果适配协议，补齐认证流程里的边界问题与凭据保护，界面重做为液态玻璃 + 壁纸取色。与学校、校园网运营方、GiWiFi 及上游作者均无隶属或官方合作关系。
 
