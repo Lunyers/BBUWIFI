@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "io.github.zsnmsl.bbuwifi"
+    namespace = "io.github.lunyers.bbuwifi"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -15,7 +15,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "io.github.zsnmsl.bbuwifi"
+        applicationId = "io.github.lunyers.bbuwifi"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

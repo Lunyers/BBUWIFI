@@ -1,4 +1,4 @@
-package io.github.zhnsanso.giwifi
+package io.github.lunyers.bbuwifi
 
 import io.flutter.embedding.android.FlutterActivity
 
