@@ -5,6 +5,7 @@ import '../../models/settings.dart';
 import '../../ui/components/app_card.dart';
 import '../../ui/components/setting_row.dart';
 import '../../ui/icons.dart';
+import '../../ui/theme/shape.dart';
 import '../../ui/theme/typography.dart';
 
 /// 右栏的设备选择：五个预设，选中项只用主色勾选。
@@ -18,6 +19,7 @@ class DeviceCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return AppCard(
+      radius: CardCorner.sharp,
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -76,6 +78,7 @@ class NetworkCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return AppCard(
+      radius: CardCorner.sharp,
       padding: const EdgeInsets.all(16),
       onTap: onOpenSettings,
       child: Column(

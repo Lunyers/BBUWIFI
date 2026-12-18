@@ -28,6 +28,7 @@ class _AppShellState extends State<AppShell> {
   @override
   Widget build(BuildContext context) {
     final controller = AppScope.of(context);
+    final wallpaper = controller.wallpaperBytes;
     final width = MediaQuery.sizeOf(context).width;
     final compact = width > 600 && width <= 840;
     final mobile = width <= 600;
@@ -49,7 +50,10 @@ class _AppShellState extends State<AppShell> {
         backgroundColor: Colors.transparent,
         body: Stack(
           fit: StackFit.expand,
-          children: <Widget>[const GlassBackdrop(), pages],
+          children: <Widget>[
+            GlassBackdrop(wallpaper: wallpaper),
+            pages,
+          ],
         ),
         bottomNavigationBar: AppBottomNav(
           selected: _page,
@@ -63,7 +67,7 @@ class _AppShellState extends State<AppShell> {
       body: Stack(
         fit: StackFit.expand,
         children: <Widget>[
-          const GlassBackdrop(),
+          GlassBackdrop(wallpaper: wallpaper),
           Row(
             children: [
               AppSidebar(

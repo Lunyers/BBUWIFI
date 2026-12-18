@@ -1,3 +1,5 @@
+import 'dart:io' show Platform;
+
 import 'package:flutter/material.dart';
 
 import '../../enum/app_color_style.dart';
@@ -24,7 +26,18 @@ ThemeData buildTheme({
     pureBlack: pureBlack,
   );
   final outline = scheme.outlineVariant;
-  final text = buildTextTheme().apply(fontFamily: fontFamily);
+  // 生产环境：Windows 用微软雅黑 UI（对齐苹方观感），Android 用系统 sans-serif-medium。
+  // 测试传入的子集字体不加回退，否则缺字会落到系统字体，golden 在不同机器上就不一致。
+  final resolvedFamily =
+      fontFamily ?? (Platform.isAndroid ? 'sans-serif-medium' : kUiFontFamily);
+  final text = buildTextTheme().apply(
+    fontFamily: resolvedFamily,
+    fontFamilyFallback: fontFamily != null
+        ? null
+        : (Platform.isAndroid
+            ? const <String>['sans-serif', 'Noto Sans SC']
+            : kUiFontFallback),
+  );
   final dark = brightness == Brightness.dark;
   // 玻璃控件的默认填充：比卡片再实一点，保证按钮与输入框在玻璃上有边界。
   final glassPill = Colors.white.withValues(alpha: dark ? .075 : .46);
@@ -80,10 +93,8 @@ ThemeData buildTheme({
         padding: const EdgeInsets.symmetric(horizontal: 20),
         // 与 `PrimaryAction` 同一套主操作色：深色取 inversePrimary，
         // 否则 material 的 tone 80 浅底会发飘。
-        backgroundColor: dark ? scheme.inversePrimary : scheme.primary,
-        foregroundColor: onColorFor(
-          dark ? scheme.inversePrimary : scheme.primary,
-        ),
+        backgroundColor: primaryFillFor(scheme),
+        foregroundColor: onColorFor(primaryFillFor(scheme)),
         textStyle: text.titleSmall?.copyWith(fontWeight: FontWeight.w600),
       ),
     ),

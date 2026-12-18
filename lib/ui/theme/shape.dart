@@ -20,6 +20,9 @@ abstract final class CardCorner {
   static const double block = 20;
   static const double mobileBlock = 22;
   static const double badge = 14;
+
+  /// 直角板块：主页的卡片用直角，内部按钮/胶囊仍是圆角。
+  static const double sharp = 0;
 }
 
 /// 形状工厂：除输入框外全部用超椭圆。

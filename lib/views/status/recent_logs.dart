@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../models/log_entry.dart';
 import '../../ui/components/app_card.dart';
 import '../../ui/components/log_row.dart';
+import '../../ui/theme/shape.dart';
 import '../../ui/theme/typography.dart';
 
 /// 最近三条认证记录。
@@ -19,6 +20,7 @@ class RecentLogs extends StatelessWidget {
     final recent = entries.take(3).toList(growable: false);
 
     return AppCard(
+      radius: CardCorner.sharp,
       padding: const EdgeInsets.only(top: 4, bottom: 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
