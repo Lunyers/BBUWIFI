@@ -2,9 +2,7 @@
 
 由于蚌埠学院校园网又贵又难用，适配了此项目可以多设备一起嫖一个人的校园网
 
-基于 [zhnsanso/giwifi](https://github.com/zhnsanso/giwifi)（MIT）改写：按蚌埠学院门户实测结果适配协议，补齐认证流程里的边界问题与凭据保护，界面重做为液态玻璃 + 壁纸取色。与学校、校园网运营方、GiWiFi 及上游作者均无隶属或官方合作关系。
-
-**关键词**：蚌埠学院 校园网 GiWiFi BBU-WiFi6 WiFi6 认证 登录 客户端 平板 iPad 电脑 多账号 Windows Android
+基于 [zhnsanso/giwifi](https://github.com/zhnsanso/giwifi)（MIT）改写：按蚌埠学院门户实测结果适配协议，补齐认证流程里的边界问题与凭据保护，界面重做为液态玻璃 + 壁纸取色。与学校、校园网运营方、GiWiFi 及上游作者均无隶属或官方合作关系。为讨论项目，请在下载使用后24小时内删除。
 
 ## 核心功能
 
@@ -24,10 +22,6 @@ Releases 页提供两个包：
 | Windows x64 | `BBUWIFI-Windows-x64.zip` | 解压后双击 `BBUWIFI.exe` |
 | Android arm64 | `BBUWIFI-Android-arm64.apk` | 主流手机（2018 年后的绝大多数机型） |
 | Android armv7 | `BBUWIFI-Android-armeabi-v7a.apk` | 老机型（32 位） |
-
-两个 APK 都是 debug 签名、按 ABI 拆包（从 48 MB 降到 15~17 MB）；需要正式签名可自行用 `flutter build apk --release --split-per-abi` 重打。
-
-macOS / Linux 未提供预编译包，可按下面的「构建」自行编译。
 
 ## 蚌埠学院配置
 
@@ -96,7 +90,6 @@ flutter build windows --release # 或 apk
 
 - 记住账号密码时凭据存本机配置文件：Windows 为 `%APPDATA%\bbuwifi\settings.json`（DPAPI 密文），其他平台为明文 `%APPDATA%/bbuwifi`、`~/Library/Application Support/bbuwifi` 等同级目录。请勿分享该文件或含凭据的日志。
 - 只应用于你获准使用的校园网账号，并遵守学校与网络运营方的规定；设备槽位与认证行为可能受套餐、门户策略或校区配置限制。
-- 提交 issue 时请附脱敏信息（系统、校区、AC 名称、版本），**不要**放账号、密码、Cookie、令牌或完整个人网络信息。
 
 ## 许可与致谢
 
