@@ -1,13 +1,12 @@
 import 'dart:io';
 
+import 'package:bbuwifi/providers/app_controller.dart';
+import 'package:bbuwifi/providers/app_scope.dart';
+import 'package:bbuwifi/ui/theme/theme.dart';
+import 'package:bbuwifi/views/shell/app_shell.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:giwifi_ua_switcher/providers/app_controller.dart';
-import 'package:giwifi_ua_switcher/providers/app_scope.dart';
-import 'package:giwifi_ua_switcher/ui/theme/theme.dart';
-import 'package:giwifi_ua_switcher/views/shell/app_shell.dart';
 
 /// 加载子集化的真实字体（Noto Sans SC + MaterialIcons），
 /// 保证截图里中文与图标按真实样式渲染。

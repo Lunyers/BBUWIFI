@@ -154,11 +154,11 @@ jobs:
       - run: flutter pub get
       - run: flutter build apk --release
       - name: Package Android APK
-        run: cp build/app/outputs/flutter-apk/app-release.apk build/GiWiFi-Android.apk
+        run: cp build/app/outputs/flutter-apk/app-release.apk build/BBUWIFI-Android.apk
       - uses: actions/upload-artifact@v7
         with:
           name: android
-          path: build/GiWiFi-Android.apk
+          path: build/BBUWIFI-Android.apk
           if-no-files-found: error
           retention-days: 14
 
@@ -191,11 +191,11 @@ jobs:
         run: >
           Compress-Archive
           -Path build/windows/x64/runner/Release/*
-          -DestinationPath build/GiWiFi-Windows-x64.zip
+          -DestinationPath build/BBUWIFI-Windows-x64.zip
       - uses: actions/upload-artifact@v7
         with:
           name: windows
-          path: build/GiWiFi-Windows-x64.zip
+          path: build/BBUWIFI-Windows-x64.zip
           if-no-files-found: error
           retention-days: 14
 
@@ -226,11 +226,11 @@ jobs:
       - run: flutter pub get
       - run: flutter build linux --release
       - name: Package Linux tarball
-        run: tar -C build/linux/x64/release/bundle -czf build/GiWiFi-Linux-x64.tar.gz .
+        run: tar -C build/linux/x64/release/bundle -czf build/BBUWIFI-Linux-x64.tar.gz .
       - uses: actions/upload-artifact@v7
         with:
           name: linux
-          path: build/GiWiFi-Linux-x64.tar.gz
+          path: build/BBUWIFI-Linux-x64.tar.gz
           if-no-files-found: error
           retention-days: 14
 
@@ -274,27 +274,27 @@ jobs:
           ARCH: ${{ matrix.arch }}
         run: |
           set -euo pipefail
-          app="build/macos/Build/Products/Release/GiWiFi 助手.app"
-          zip="build/GiWiFi-macOS-${ARCH}.zip"
-          dmg="build/GiWiFi-macOS-${ARCH}.dmg"
+          app="build/macos/Build/Products/Release/BBUWIFI.app"
+          zip="build/BBUWIFI-macOS-${ARCH}.zip"
+          dmg="build/BBUWIFI-macOS-${ARCH}.dmg"
           zip -qry "$zip" "$app"
           rm -rf build/dmg-root
           mkdir -p build/dmg-root
           cp -R "$app" build/dmg-root/
           ln -s /Applications build/dmg-root/Applications
-          hdiutil create -volname "GiWiFi" -srcfolder build/dmg-root -ov -format UDZO "$dmg"
+          hdiutil create -volname "BBUWIFI" -srcfolder build/dmg-root -ov -format UDZO "$dmg"
       - uses: actions/upload-artifact@v7
         with:
           name: macos-${{ matrix.arch }}
           path: |
-            build/GiWiFi-macOS-${{ matrix.arch }}.zip
-            build/GiWiFi-macOS-${{ matrix.arch }}.dmg
+            build/BBUWIFI-macOS-${{ matrix.arch }}.zip
+            build/BBUWIFI-macOS-${{ matrix.arch }}.dmg
           if-no-files-found: error
           retention-days: 14
 
   release:
     name: Publish Release
-    if: startsWith(github.ref, 'refs/tags/v') && github.repository == 'zhnsanso/giwifi'
+    if: startsWith(github.ref, 'refs/tags/v') && github.repository == 'zsnmsl/BBUWIFI'
     needs: [analyze, test, version, build-android, build-windows, build-linux, build-macos]
     runs-on: ubuntu-latest
     timeout-minutes: 10

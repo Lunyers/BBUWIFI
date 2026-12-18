@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "ZhnSansO" "\0"
-            VALUE "FileDescription", "GiWiFi 助手" "\0"
+            VALUE "FileDescription", "BBUWIFI" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "GiWiFi" "\0"
+            VALUE "InternalName", "BBUWIFI" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 ZhnSansO. All rights reserved." "\0"
-            VALUE "OriginalFilename", "GiWiFi.exe" "\0"
-            VALUE "ProductName", "GiWiFi 助手" "\0"
+            VALUE "OriginalFilename", "BBUWIFI.exe" "\0"
+            VALUE "ProductName", "BBUWIFI" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

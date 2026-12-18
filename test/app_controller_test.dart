@@ -1,15 +1,15 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:bbuwifi/common/errors.dart';
+import 'package:bbuwifi/core/auth_service.dart';
+import 'package:bbuwifi/core/settings_repository.dart';
+import 'package:bbuwifi/models/log_entry.dart';
+import 'package:bbuwifi/models/settings.dart';
+import 'package:bbuwifi/providers/auth_controller.dart';
+import 'package:bbuwifi/providers/log_controller.dart';
+import 'package:bbuwifi/providers/settings_controller.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:giwifi_ua_switcher/common/errors.dart';
-import 'package:giwifi_ua_switcher/core/auth_service.dart';
-import 'package:giwifi_ua_switcher/core/settings_repository.dart';
-import 'package:giwifi_ua_switcher/models/log_entry.dart';
-import 'package:giwifi_ua_switcher/models/settings.dart';
-import 'package:giwifi_ua_switcher/providers/auth_controller.dart';
-import 'package:giwifi_ua_switcher/providers/log_controller.dart';
-import 'package:giwifi_ua_switcher/providers/settings_controller.dart';
 
 class _FakeAuthService extends AuthService {
   _FakeAuthService({

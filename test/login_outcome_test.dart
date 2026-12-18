@@ -1,5 +1,5 @@
+import 'package:bbuwifi/core/portal/login_outcome.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:giwifi_ua_switcher/core/portal/login_outcome.dart';
 
 void main() {
   test('五个分支互斥，switch 必须穷尽', () {

@@ -364,7 +364,7 @@ String userFacingMessage(Object error);
 `rebind_flow_test` 与 `mobile_switch_test` 用真实 `HttpServer` 模拟门户，是本仓库最有价值的资产：
 改动 `AuthService` 必须让它们保持通过，不得为通过测试而放宽断言。
 
-golden 基线（Flutter 3.50.2，2026-12-07；P3 重生成，移除保活卡与侧栏改名为「GiWiFi 助手」
+golden 基线（Flutter 3.50.2，2026-12-07；P3 重生成，移除保活卡与侧栏改名为「BBUWIFI」
 后重生成桌面两张）：
 
 ```text

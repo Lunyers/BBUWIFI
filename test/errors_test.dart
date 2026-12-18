@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:bbuwifi/common/errors.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:giwifi_ua_switcher/common/errors.dart';
 
 void main() {
   test('已知门户异常原样透出文案', () {

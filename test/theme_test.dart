@@ -1,12 +1,11 @@
+import 'package:bbuwifi/enum/app_color_style.dart';
+import 'package:bbuwifi/ui/surface.dart';
+import 'package:bbuwifi/ui/theme/color.dart';
+import 'package:bbuwifi/ui/theme/shape.dart';
+import 'package:bbuwifi/ui/theme/theme.dart';
+import 'package:bbuwifi/ui/theme/typography.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:giwifi_ua_switcher/enum/app_color_style.dart';
-import 'package:giwifi_ua_switcher/ui/surface.dart';
-import 'package:giwifi_ua_switcher/ui/theme/color.dart';
-import 'package:giwifi_ua_switcher/ui/theme/shape.dart';
-import 'package:giwifi_ua_switcher/ui/theme/theme.dart';
-import 'package:giwifi_ua_switcher/ui/theme/typography.dart';
 
 void main() {
   group('颜色', () {

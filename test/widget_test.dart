@@ -1,10 +1,9 @@
 import 'dart:io';
 
+import 'package:bbuwifi/main.dart';
+import 'package:bbuwifi/providers/app_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:giwifi_ua_switcher/main.dart';
-import 'package:giwifi_ua_switcher/providers/app_controller.dart';
 
 void main() {
   testWidgets('主界面渲染冒烟测试', (WidgetTester tester) async {
@@ -26,7 +25,7 @@ void main() {
     await tester.pumpWidget(GiWiFiApp(controller: controller));
     await tester.pumpAndSettle();
 
-    expect(find.text('GiWiFi 助手'), findsOneWidget);
+    expect(find.text('BBUWIFI'), findsOneWidget);
     expect(find.text('一键认证'), findsOneWidget);
     expect(find.text('检查状态'), findsOneWidget);
     expect(find.text('最近记录'), findsOneWidget);

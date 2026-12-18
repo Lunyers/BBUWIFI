@@ -1,9 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:bbuwifi/core/auth_service.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:giwifi_ua_switcher/core/auth_service.dart';
 
 /// 本地模拟 GiWiFi 门户，验证“换绑确认 -> 冷却 -> 二次认证”完整链路：
 /// 第一次 loginAction 返回 resultCode=124，确认换绑并 POST resultData 后，

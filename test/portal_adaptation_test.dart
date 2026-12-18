@@ -1,11 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:bbuwifi/core/aes.dart';
+import 'package:bbuwifi/core/auth_service.dart';
+import 'package:bbuwifi/core/portal/form.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:giwifi_ua_switcher/core/aes.dart';
-import 'package:giwifi_ua_switcher/core/auth_service.dart';
-import 'package:giwifi_ua_switcher/core/portal/form.dart';
 
 /// 蚌埠学院门户（BBXYM8）的真实页面特征：登录表单里同时有 account_type
 /// 隐藏域与一个未被注释的下拉框，浏览器会按顺序把两个值都提交。

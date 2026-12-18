@@ -1,7 +1,6 @@
+import 'package:bbuwifi/core/portal/form.dart';
+import 'package:bbuwifi/core/portal/html.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:giwifi_ua_switcher/core/portal/form.dart';
-import 'package:giwifi_ua_switcher/core/portal/html.dart';
 
 void main() {
   const html = '''

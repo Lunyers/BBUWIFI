@@ -1,10 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:bbuwifi/core/settings_repository.dart';
+import 'package:bbuwifi/models/log_entry.dart';
+import 'package:bbuwifi/models/settings.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:giwifi_ua_switcher/core/settings_repository.dart';
-import 'package:giwifi_ua_switcher/models/log_entry.dart';
-import 'package:giwifi_ua_switcher/models/settings.dart';
 
 void main() {
   late Directory dir;

@@ -1,9 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:bbuwifi/core/auth_service.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:giwifi_ua_switcher/core/auth_service.dart';
 
 String _formPage() => '''
 <html><body>

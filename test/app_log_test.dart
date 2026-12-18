@@ -1,6 +1,5 @@
+import 'package:bbuwifi/common/app_log.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:giwifi_ua_switcher/common/app_log.dart';
 
 void main() {
   setUp(AppLog.clear);

@@ -1,8 +1,7 @@
 import 'dart:io';
 
+import 'package:bbuwifi/core/platform/secret_store.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:giwifi_ua_switcher/core/platform/secret_store.dart';
 
 void main() {
   test('加密后能解回明文，明文不进磁盘', () {

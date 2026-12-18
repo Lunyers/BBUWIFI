@@ -1,6 +1,6 @@
+import 'package:bbuwifi/common/cancel_token.dart';
+import 'package:bbuwifi/common/errors.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:giwifi_ua_switcher/common/cancel_token.dart';
-import 'package:giwifi_ua_switcher/common/errors.dart';
 
 void main() {
   test('cancel 幂等：回调只执行一次', () {

@@ -1,12 +1,11 @@
 import 'dart:io';
 
+import 'package:bbuwifi/main.dart';
+import 'package:bbuwifi/providers/app_controller.dart';
+import 'package:bbuwifi/views/shell/app_bottom_nav.dart';
+import 'package:bbuwifi/views/shell/app_sidebar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:giwifi_ua_switcher/main.dart';
-import 'package:giwifi_ua_switcher/providers/app_controller.dart';
-import 'package:giwifi_ua_switcher/views/shell/app_bottom_nav.dart';
-import 'package:giwifi_ua_switcher/views/shell/app_sidebar.dart';
 
 Future<void> _pumpAt(WidgetTester tester, double width) async {
   tester.view.physicalSize = Size(width, 900);
@@ -58,6 +57,6 @@ void main() {
     expect(find.byType(AppBottomNav), findsNothing);
     final sidebar = tester.widget<AppSidebar>(find.byType(AppSidebar));
     expect(sidebar.compact, isFalse);
-    expect(find.text('GiWiFi 助手'), findsOneWidget);
+    expect(find.text('BBUWIFI'), findsOneWidget);
   });
 }

@@ -1,7 +1,6 @@
+import 'package:bbuwifi/core/aes.dart';
+import 'package:bbuwifi/core/portal/form.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:giwifi_ua_switcher/core/aes.dart';
-import 'package:giwifi_ua_switcher/core/portal/form.dart';
 
 void main() {
   // sign 值来自真实门户页捕获（giwifi_page.html），

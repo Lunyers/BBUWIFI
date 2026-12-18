@@ -12,9 +12,9 @@ Future<String> configDir({String? override}) async {
 
   final appData = Platform.environment['APPDATA'];
   if (Platform.isWindows && appData != null && appData.isNotEmpty) {
-    return '$appData${Platform.pathSeparator}giwifi_ua_switcher';
+    return '$appData${Platform.pathSeparator}bbuwifi';
   }
 
   final supportDir = await getApplicationSupportDirectory();
-  return '${supportDir.path}${Platform.pathSeparator}giwifi_ua_switcher';
+  return '${supportDir.path}${Platform.pathSeparator}bbuwifi';
 }

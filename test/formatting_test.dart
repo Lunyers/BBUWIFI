@@ -1,6 +1,5 @@
+import 'package:bbuwifi/common/formatting.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:giwifi_ua_switcher/common/formatting.dart';
 
 void main() {
   test('日志时间固定宽度补零', () {
