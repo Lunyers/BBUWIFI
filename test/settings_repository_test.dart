@@ -146,4 +146,20 @@ void main() {
     final repo = SettingsRepository(configDirOverride: dir.path);
     expect(await repo.loadLog(), isEmpty);
   });
+
+  test('记住密码时落盘的不是明文，读取仍能还原', () async {
+    final repo = SettingsRepository(configDirOverride: dir.path);
+    await repo.save(
+      const Settings(username: 'u1', password: 'secret-pw', remember: true),
+    );
+
+    final raw =
+        jsonDecode(await settingsFile().readAsString()) as Map<String, dynamic>;
+    if (Platform.isWindows) {
+      expect('${raw[Settings.keyPassword]}', startsWith('dpapi:'));
+      expect(raw[Settings.keyPassword], isNot('secret-pw'));
+    }
+    final loaded = await repo.load();
+    expect(loaded.password, 'secret-pw');
+  });
 }

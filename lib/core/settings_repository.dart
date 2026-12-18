@@ -5,6 +5,7 @@ import 'dart:io';
 import '../models/log_entry.dart';
 import '../models/settings.dart';
 import 'platform/config_dir.dart';
+import 'platform/secret_store.dart';
 
 /// 设置与操作日志的 JSON 仓储。
 ///
@@ -73,7 +74,15 @@ class SettingsRepository {
     _cache = data;
   }
 
-  Future<Settings> load() async => Settings.fromJson(await _readAll());
+  /// 读配置；落盘的密码若带 DPAPI 前缀会在这里还原成明文供界面使用。
+  Future<Settings> load() async {
+    final data = Map<String, dynamic>.of(await _readAll());
+    final rawPassword = data[Settings.keyPassword];
+    if (rawPassword is String && rawPassword.isNotEmpty) {
+      data[Settings.keyPassword] = decryptSecret(rawPassword);
+    }
+    return Settings.fromJson(data);
+  }
 
   Future<void> save(Settings settings) => _serialized(() async {
         final data = await _readAll();
@@ -81,7 +90,8 @@ class SettingsRepository {
         data.remove('keep_alive');
         if (settings.remember) {
           data[Settings.keyUsername] = settings.username;
-          data[Settings.keyPassword] = settings.password;
+          // 落盘前加密（Windows DPAPI）；其他平台退回明文。
+          data[Settings.keyPassword] = encryptSecret(settings.password);
         } else {
           data.remove(Settings.keyUsername);
           data.remove(Settings.keyPassword);

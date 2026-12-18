@@ -58,6 +58,22 @@ class _StatusPageState extends State<StatusPage> {
     );
   }
 
+  /// 只下线当前设备，不重新认证。凭据不参与，所以不校验账号密码。
+  Future<void> _logout() async {
+    final app = AppScope.of(context);
+    final settings = app.settings.settings;
+    final profile = settings.profile;
+    if (profile.userAgent.isEmpty) {
+      _snack('请选择设备类型（自定义模式需填写 UA）');
+      return;
+    }
+    await app.auth.logout(
+      settings: settings,
+      userAgent: profile.userAgent,
+      deviceLabel: profile.label,
+    );
+  }
+
   Future<bool> _confirmRebind(String info) async {
     if (!mounted) return false;
     return showConfirmDialog(
@@ -102,6 +118,7 @@ class _StatusPageState extends State<StatusPage> {
       controller: app,
       onLogin: _login,
       onCheck: _check,
+      onLogout: _logout,
       onCancel: app.auth.cancel,
       onOpenSettings: widget.onOpenSettings,
     );

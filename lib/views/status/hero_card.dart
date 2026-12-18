@@ -19,6 +19,7 @@ class StatusHero extends StatelessWidget {
     required this.controller,
     required this.onLogin,
     required this.onCheck,
+    required this.onLogout,
     required this.onCancel,
     required this.onOpenSettings,
   });
@@ -26,6 +27,7 @@ class StatusHero extends StatelessWidget {
   final AppController controller;
   final Future<void> Function() onLogin;
   final Future<void> Function() onCheck;
+  final Future<void> Function() onLogout;
   final VoidCallback onCancel;
   final VoidCallback onOpenSettings;
 
@@ -104,18 +106,34 @@ class StatusHero extends StatelessWidget {
                 onPressed: auth.busy ? onCancel : onLogin,
               ),
               const SizedBox(height: 10),
-              OutlinedButton(
-                onPressed: auth.busy || auth.checking ? null : onCheck,
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size(0, 44),
-                ),
-                child: auth.checking
-                    ? const SizedBox(
-                        width: 16,
-                        height: 16,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Text('检查状态'),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: auth.busy || auth.checking ? null : onCheck,
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size(0, 44),
+                      ),
+                      child: auth.checking
+                          ? const SizedBox(
+                              width: 16,
+                              height: 16,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Text('检查状态'),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: auth.busy ? null : onLogout,
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size(0, 44),
+                      ),
+                      child: const Text('下线'),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),

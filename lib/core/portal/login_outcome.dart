@@ -77,13 +77,21 @@ final class AlreadyOnline extends LoginOutcome {
 
 /// 认证失败、被取消，或门户返回了错误码。
 final class LoginFailed extends LoginOutcome {
-  const LoginFailed({required this.message, this.resultCode, this.raw});
+  const LoginFailed({
+    required this.message,
+    this.resultCode,
+    this.raw,
+    this.deviceOnline = false,
+  });
 
   @override
   final String message;
 
   /// 门户 `resultCode`，非门户错误为 null。
   final String? resultCode;
+
+  /// 失败的只是“这次操作”，设备本身仍在线（例如用户取消下线切换）。
+  final bool deviceOnline;
 
   @override
   final Map<String, dynamic>? raw;

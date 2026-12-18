@@ -126,6 +126,7 @@ class AuthService {
         if (!confirmed) {
           return const LoginFailed(
             message: '当前设备已在线，已取消切换（未验证账号密码）',
+            deviceOnline: true,
           );
         }
         report(LoginStage.preparing);
@@ -187,7 +188,13 @@ class AuthService {
         continue;
       }
 
-      if (result.message.contains('频繁') || result.message.contains('稍后')) {
+      // 门户限流既可能是固定文案，也可能只带数字错误码（102 = 操作过于频繁），
+      // 按中文关键词猜会随校区改文案失效，所以优先看 resultCode。
+      final throttled = result is LoginFailed &&
+          (result.resultCode == '102' ||
+              result.message.contains('频繁') ||
+              result.message.contains('稍后'));
+      if (throttled) {
         report(LoginStage.coolingDown);
         await _sleep(portalCooldown);
         continue;
@@ -204,6 +211,11 @@ class AuthService {
   /// 以 logout 页是否下发 si 为准确信号。
   Future<OnlineStatus> checkOnline(String userAgent) {
     return _session().checkOnline(userAgent);
+  }
+
+  /// 只下线当前设备，不重新认证。
+  Future<bool> logout(String userAgent) {
+    return _session().logout(userAgent);
   }
 
   /// 可被 cancel() 打断的等待。

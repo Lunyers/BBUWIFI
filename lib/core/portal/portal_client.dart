@@ -60,7 +60,8 @@ class PortalClient {
   /// 门户对移动端 UA 返回的首页不含登录表单（页面 JS 会跳转到
   /// `?is_mobile=1&pagetype=login&logintype=1` 才渲染表单），
   /// 这里按浏览器最终行为依次尝试，只认带密码框的登录表单页；
-  /// 连接失败时再带通用 wlan 参数重试一次。
+  /// 连接级别的失败（不可达/超时）直接上抛：所有 URL 都指向同一个门户，
+  /// 换参数不可能通，继续试只会让断网时的等待从 10 秒变成几十秒。
   Future<String> fetchLoginPage(String userAgent) async {
     final acName = Uri.encodeQueryComponent(wlanAcName.trim());
     final urls = <String>[
@@ -68,7 +69,6 @@ class PortalClient {
       '$baseUrl$kLoginPath?wlanacname=$acName&is_mobile=1&pagetype=login&logintype=1',
       '$baseUrl$kLoginPath',
       '$baseUrl$kLoginPath?is_mobile=1&pagetype=login&logintype=1',
-      '$baseUrl$kLoginPath?wlanuserip=10.0.0.1&wlanacname=GiWiFi',
     ];
     Object? lastError;
     String? firstPage;
@@ -78,6 +78,12 @@ class PortalClient {
         firstPage ??= html;
         if (_hasPasswordInput(html)) return html;
       } on AuthCancelledException {
+        rethrow;
+      } on PortalUnreachable {
+        if (firstPage != null) break;
+        rethrow;
+      } on PortalTimeout {
+        if (firstPage != null) break;
         rethrow;
       } catch (e) {
         lastError = e;
@@ -151,7 +157,12 @@ class PortalClient {
       'user_password': password,
     };
 
-    final formStr = buildFormString(fields);
+    // 页面可能同时渲染 account_type 隐藏域与下拉框，浏览器会把两个值都提交
+    // （服务端取最后一个）。只发一个值会被部分校区的门户判成参数非法。
+    var accountTypes = parseFieldValues(html, 'account_type');
+    if (accountTypes.isEmpty) accountTypes = <String>[accountType];
+
+    final formStr = buildFormString(fields, accountTypes: accountTypes);
     final data = aesCbcZeroPadEncrypt(formStr, kGiWifiAesKey, iv);
 
     final body = await postText(
@@ -209,7 +220,9 @@ class PortalClient {
             return LoginFailed(message: info, resultCode: code, raw: json);
         }
       }
-      return LoginFailed(message: info, raw: json);
+      // 有的校区只给数字 data（例如 102 = 操作过于频繁），不带 resultCode。
+      final dataCode = data is num || data is String ? data.toString() : null;
+      return LoginFailed(message: info, resultCode: dataCode, raw: json);
     }
     return LoginFailed(
       message: '未知响应：${json.toString()}',
@@ -234,24 +247,26 @@ class PortalClient {
   /// 实测：logout 页带 si 隐藏域即在线；带密码框即离线。
   Future<OnlineStatus> verifyOnline(String userAgent) async {
     // 换绑/正常认证后门户异步放行（约 2~5 秒），轮询等待上线。
+    // 中途判出 offline 也不能提前结束：放行未完成时移动端登录页仍是表单，
+    // 第二判据会给出 offline，提前返回会把成功认证误判成未上线。
+    var last = OnlineStatus.unknown;
     for (var i = 0; i < 6; i++) {
       try {
-        final html = await getText('$baseUrl$kLogoutPath', userAgent);
-        if (_hasPasswordInput(html)) return OnlineStatus.offline;
-        if (_hasSiInput(html)) return OnlineStatus.online;
+        final status = await _probeOnline(userAgent);
+        last = status;
+        if (status == OnlineStatus.online) return status;
       } catch (_) {
         // 单次失败继续轮询
       }
       if (i < 5) await _sleep(verifyInterval);
     }
-    return OnlineStatus.unknown;
+    return last;
   }
 
   /// 当前设备是否已有在线会话（门户只在下发 si 时表示在线）。
   Future<bool> hasActiveSession(String userAgent) async {
     try {
-      final html = await getText('$baseUrl$kLogoutPath', userAgent);
-      return _hasSiInput(html);
+      return await _probeOnline(userAgent) == OnlineStatus.online;
     } catch (_) {
       return false;
     }
@@ -293,21 +308,67 @@ class PortalClient {
   /// 以 logout 页是否下发 si 为准确信号。
   Future<OnlineStatus> checkOnline(String userAgent) async {
     try {
-      final html = await getText('$baseUrl$kLogoutPath', userAgent);
-      if (_hasSiInput(html)) return OnlineStatus.online;
-      if (_hasPasswordInput(html)) return OnlineStatus.offline;
-      return OnlineStatus.unknown;
+      return await _probeOnline(userAgent);
     } catch (_) {
       return OnlineStatus.unknown;
     }
+  }
+
+  /// 在线探测：先看 logout 页，判不出来再看移动端登录页。
+  ///
+  /// 第二判据的必要性：部分校区的 logout 页对未认证请求只回一段
+  /// “错误 3A不在线! / 认证中”之类的纯文本（无 si 也无密码框），
+  /// 单看它永远是 unknown，会把 status=1 的成功认证误判成未上线。
+  /// 移动端登录页在线时不渲染密码框（并带 si），离线时就是登录表单。
+  Future<OnlineStatus> _probeOnline(String userAgent) async {
+    OnlineStatus? logoutStatus;
+    try {
+      final html = await getText('$baseUrl$kLogoutPath', userAgent);
+      logoutStatus = _classifyPage(html);
+      if (logoutStatus != OnlineStatus.unknown) return logoutStatus;
+    } catch (_) {
+      // 交给第二判据
+    }
+    try {
+      final acName = Uri.encodeQueryComponent(wlanAcName.trim());
+      final html = await getText(
+        '$baseUrl$kLoginPath?wlanacname=$acName'
+        '&is_mobile=1&pagetype=login&logintype=1',
+        userAgent,
+      );
+      final status = _classifyPage(html);
+      if (status != OnlineStatus.unknown) return status;
+    } catch (_) {
+      // 探测失败按未知处理
+    }
+    return logoutStatus ?? OnlineStatus.unknown;
+  }
+
+  /// 页面判读：si 隐藏域即在线，密码框即离线，其余交给第二判据。
+  OnlineStatus _classifyPage(String html) {
+    if (_hasSiInput(html)) return OnlineStatus.online;
+    if (_hasPasswordInput(html)) return OnlineStatus.offline;
+    return OnlineStatus.unknown;
   }
 
   /// 注销当前在线设备（取 logout 页的 si 后 POST logoutAction）。
   /// 返回 true 表示门户确认“下线成功”（status=1）。
   Future<bool> logout(String userAgent) async {
     try {
-      final html = await getText('$baseUrl$kLogoutPath', userAgent);
-      final hidden = parseHiddenInputs(html);
+      var hidden = parseHiddenInputs(
+        await getText('$baseUrl$kLogoutPath', userAgent),
+      );
+      if ((hidden['si'] ?? '').isEmpty) {
+        // logout 页没下发 si 时，移动端登录页在在线状态下也会带下线表单。
+        final acName = Uri.encodeQueryComponent(wlanAcName.trim());
+        hidden = parseHiddenInputs(
+          await getText(
+            '$baseUrl$kLoginPath?wlanacname=$acName'
+            '&is_mobile=1&pagetype=login&logintype=1',
+            userAgent,
+          ),
+        );
+      }
       final si = hidden['si'] ?? '';
       if (si.isEmpty) return false;
       final body = await postText(

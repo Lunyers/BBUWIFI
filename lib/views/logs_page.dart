@@ -26,7 +26,8 @@ class LogsPage extends StatelessWidget {
     final text = entries
         .map(
           (entry) =>
-              '${formatLogTime(entry.time)}\t${entry.device}\t${entry.message}',
+              '${formatLogTime(entry.time)}\t${entry.device}\t${entry.message}'
+              '${entry.detail.isEmpty ? '' : '\n\t\t${entry.detail}'}',
         )
         .join('\n');
     await Clipboard.setData(ClipboardData(text: text));

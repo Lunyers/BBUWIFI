@@ -12,4 +12,30 @@ void main() {
     final time = DateTime(2026, 12, 31, 23, 59, 0);
     expect(formatClock(time), '23:59:00');
   });
+
+  test('normalizeBaseUrl 补 scheme 并去掉末尾斜杠', () {
+    expect(normalizeBaseUrl('1.1.3.3'), 'http://1.1.3.3');
+    expect(normalizeBaseUrl(' http://1.1.3.3/ '), 'http://1.1.3.3');
+    expect(normalizeBaseUrl('https://wifi.example.edu.cn///'),
+        'https://wifi.example.edu.cn');
+    expect(normalizeBaseUrl(''), '');
+  });
+
+  test('sanitizeDiagnostic 打码敏感字段并截断', () {
+    final raw = <String, dynamic>{
+      'status': 0,
+      'info': 'AUTH_ERR_DENY',
+      'data': 0,
+      'sign': 'abc',
+      'si': 'sess',
+    };
+    final text = sanitizeDiagnostic(raw);
+    expect(text, contains('"status":0'));
+    expect(text, contains('AUTH_ERR_DENY'));
+    expect(text, contains('"sign":"***"'));
+    expect(text, contains('"si":"***"'));
+    expect(text, isNot(contains('abc')));
+    expect(sanitizeDiagnostic(raw, maxLength: 10).endsWith('…'), isTrue);
+    expect(sanitizeDiagnostic(null), isEmpty);
+  });
 }

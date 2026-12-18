@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../common/app_info.dart';
+import '../common/formatting.dart';
 import '../core/platform/open_url.dart';
 import '../models/settings.dart';
 import '../providers/app_controller.dart';
@@ -67,7 +68,7 @@ class _SettingsPageState extends State<SettingsPage> {
     return Settings(
       username: _username.text.trim(),
       password: _password.text,
-      serverUrl: _server.text.trim(),
+      serverUrl: normalizeBaseUrl(_server.text),
       wlanAcName: _acName.text.trim(),
       profileId: _profileId,
       customUa: _customUa.text.trim(),

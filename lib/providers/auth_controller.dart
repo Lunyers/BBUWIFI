@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../common/app_log.dart';
 import '../common/errors.dart';
+import '../common/formatting.dart';
 import '../core/auth_service.dart';
 import '../models/log_entry.dart';
 import '../models/settings.dart';
@@ -26,7 +27,10 @@ class AuthController extends ChangeNotifier {
   };
 
   static AuthService _defaultService(String baseUrl, String wlanAcName) {
-    return AuthService(baseUrl: baseUrl, wlanAcName: wlanAcName);
+    return AuthService(
+      baseUrl: normalizeBaseUrl(baseUrl),
+      wlanAcName: wlanAcName.trim(),
+    );
   }
 
   final LogController _logs;
@@ -100,8 +104,12 @@ class AuthController extends ChangeNotifier {
       _message = outcome.message;
       _success = outcome.success;
       _stage = LoginStage.done;
-      _onlineStatus =
-          outcome.success ? OnlineStatus.online : OnlineStatus.offline;
+      // 取消切换、注销失败等失败结局里设备其实还在线，不能一律标成离线。
+      _onlineStatus = outcome.success
+          ? OnlineStatus.online
+          : (outcome is LoginFailed && outcome.deviceOnline
+              ? OnlineStatus.online
+              : OnlineStatus.offline);
       notifyListeners();
       AppLog.info('auth', '认证结果：${outcome.message}');
       await _logs.append(
@@ -110,6 +118,7 @@ class AuthController extends ChangeNotifier {
           device: deviceLabel,
           success: outcome.success,
           message: outcome.message,
+          detail: sanitizeDiagnostic(outcome.raw),
         ),
       );
     } catch (error) {
@@ -172,6 +181,63 @@ class AuthController extends ChangeNotifier {
     _active?.cancel();
     _cancelling = true;
     notifyListeners();
+  }
+
+  /// 只注销当前在线设备，不重新认证。
+  ///
+  /// 与「认证 → 已在线 → 下线并切换」区分开：这里不涉及账号密码，
+  /// 门户没有在线会话时（例如网关隔离放行）也只能给出失败提示。
+  Future<void> logout({
+    required Settings settings,
+    required String userAgent,
+    required String deviceLabel,
+  }) async {
+    if (_busy) return;
+    _busy = true;
+    _cancelling = false;
+    _stage = LoginStage.preparing;
+    _message = '正在注销当前设备…';
+    _success = false;
+    notifyListeners();
+
+    final auth = _createService(settings.serverUrl, settings.wlanAcName);
+    _active = auth;
+    try {
+      final ok = await auth.logout(userAgent);
+      _stage = LoginStage.done;
+      final message = ok ? '已下线当前设备' : '下线失败：门户没有这台设备的在线会话';
+      _message = message;
+      if (ok) _onlineStatus = OnlineStatus.offline;
+      notifyListeners();
+      AppLog.info('auth', '注销结果：$message');
+      await _logs.append(
+        LogEntry(
+          time: DateTime.now(),
+          device: deviceLabel,
+          success: ok,
+          message: message,
+        ),
+      );
+    } catch (error) {
+      _stage = LoginStage.done;
+      final message = userFacingMessage(error);
+      _message = message;
+      notifyListeners();
+      AppLog.warn('auth', '注销中断：$message');
+      await _logs.append(
+        LogEntry(
+          time: DateTime.now(),
+          device: deviceLabel,
+          success: false,
+          message: message,
+        ),
+      );
+    } finally {
+      if (identical(_active, auth)) _active = null;
+      _busy = false;
+      _cancelling = false;
+      notifyListeners();
+    }
   }
 
   /// 页面销毁时终止在途请求，但不改变界面状态。

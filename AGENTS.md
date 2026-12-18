@@ -11,9 +11,9 @@
 ## 当前状态
 
 - 目标：纯 Dart 跨平台（Android / Windows / Linux / macOS），**不含 iOS**，界面与 FlClash 对齐。
-- `lib/` 现有 62 个 Dart 文件；最大单文件是 `core/portal/portal_client.dart`（402 行），
+- `lib/` 现有 63 个 Dart 文件；最大单文件是 `core/portal/portal_client.dart`（528 行），
   `core/` 之外最大的是 `views/shell/app_sidebar.dart`（212 行）。
-- 迁移 **P0、P1、P2、P3 已完成**：Flutter 3.50.2 / Dart 3.14.2；`flutter test` 17 个文件、70 个用例全绿；
+- 迁移 **P0、P1、P2、P3 已完成**：Flutter 3.50.x / Dart 3.14.x；`flutter test` 19 个文件、85 个用例全绿；
   P1、P2 的旧 golden 已由 P3 的 4 张状态页 golden 接替。
 - `core/`、`common/`、`models/`、`providers/`、`views/`、`ui/`、`enum/` 均已建立，目录已定型，
   **不要预建空目录**；状态、设置、记录三页分别配 `views/status/`、`views/settings/` 分组。
@@ -35,6 +35,9 @@
 - **门户行为是实测结论，不是推测。** 下列结论不得为了"简化"而删改：
   `status=1` 仍需以 `logout` 页 `si` 复核；PC 端在线时登录页仍渲染表单；
   移动端需 `pagetype=login` 重新请求；换绑 124 只消耗一次；门户有 5 秒频率限制。
+  `account_type` 可能同时有隐藏域和下拉框，浏览器两个都提交（按 `parseFieldValues` 顺序发）；
+  蚌埠学院（`BBXYM8`）的 `logout` 页未认证时只回 `错误 3A不在线!`，在线判定要看移动端登录页；
+  限流可能是数字 `data=102` 而不是中文文案。
 - **纯 Dart 边界。** 平台目录只放 Flutter 默认 runner，不写自定义 C++/Swift/Kotlin，不改窗口过程。
   平台差异只允许出现在 `core/platform/` 与 `views/shell/` 的断点里。
 - **不新增平台插件。** 现有 `path_provider`、`url_launcher` 是仅有的两个，只允许 `core/platform/`
