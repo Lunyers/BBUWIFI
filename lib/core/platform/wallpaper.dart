@@ -6,6 +6,9 @@ import 'dart:ui' as ui;
 ///
 /// 只依赖 `dart:ui` 的图片解码，不引入第三方图像库；读不到壁纸或全是灰度时
 /// 返回 null，由调用方回落到设置里的预设主色。
+/// 当前平台能不能读到桌面壁纸（只有 Windows 支持，其他平台永远回落预设主色）。
+bool get wallpaperSupported => Platform.isWindows;
+
 /// 读当前壁纸原始字节（JPEG/PNG）；读不到返回 null。
 Future<Uint8List?> wallpaperBytes() => _wallpaperBytes();
 

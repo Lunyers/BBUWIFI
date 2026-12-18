@@ -49,6 +49,9 @@ class AppController extends ChangeNotifier {
   /// 桌面壁纸取出的主题色；尚未取到或系统不支持时为 null。
   int? get wallpaperSeed => _wallpaperSeed;
 
+  /// 当前平台是否支持壁纸取色；设置页据此隐藏开关。
+  bool get wallpaperSupported => wallpaper.wallpaperSupported;
+
   /// 桌面壁纸原图：给玻璃当背景层，等于把窗口后面的东西搬进画面再虚化。
   Uint8List? get wallpaperBytes => _wallpaperBytes;
 

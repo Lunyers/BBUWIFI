@@ -7,8 +7,6 @@ abstract final class AppCorner {
   static const double md = 16;
   static const double lg = 20;
   static const double xl = 24;
-  static const double xxl = 28;
-  static const double listGroup = 26;
   static const double alert = 34;
   static const double full = 1000;
 }
@@ -18,7 +16,6 @@ abstract final class CardCorner {
   static const double desktop = 32;
   static const double mobile = 34;
   static const double block = 20;
-  static const double mobileBlock = 22;
   static const double badge = 14;
 
   /// 直角板块：主页的卡片用直角，内部按钮/胶囊仍是圆角。

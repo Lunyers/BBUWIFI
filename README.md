@@ -22,7 +22,10 @@ Releases 页提供两个包：
 | 平台 | 文件 | 用法 |
 | --- | --- | --- |
 | Windows x64 | `BBUWIFI-Windows-x64.zip` | 解压后双击 `BBUWIFI.exe` |
-| Android | `BBUWIFI-Android.apk` | 直接安装（debug 签名；需要签名可自行用 `flutter build apk --release` 重打） |
+| Android arm64 | `BBUWIFI-Android-arm64.apk` | 主流手机（2018 年后的绝大多数机型） |
+| Android armv7 | `BBUWIFI-Android-armeabi-v7a.apk` | 老机型（32 位） |
+
+两个 APK 都是 debug 签名、按 ABI 拆包（从 48 MB 降到 15~17 MB）；需要正式签名可自行用 `flutter build apk --release --split-per-abi` 重打。
 
 macOS / Linux 未提供预编译包，可按下面的「构建」自行编译。
 

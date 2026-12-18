@@ -9,7 +9,6 @@ abstract final class AppIcons {
   static const IconData add = Icons.add_rounded;
   static const IconData devices = Icons.devices_rounded;
   static const IconData network = Icons.lan_rounded;
-  static const IconData appearance = Icons.palette_rounded;
   static const IconData about = Icons.info_rounded;
   static const IconData check = Icons.check_rounded;
   static const IconData checkCircle = Icons.check_circle_rounded;
@@ -21,7 +20,6 @@ abstract final class AppIcons {
   static const IconData clear = Icons.delete_outline_rounded;
   static const IconData open = Icons.open_in_new_rounded;
   static const IconData chevron = Icons.chevron_right_rounded;
-  static const IconData refresh = Icons.refresh_rounded;
   static const IconData power = Icons.power_settings_new_rounded;
   static const IconData swap = Icons.swap_horiz_rounded;
   static const IconData theme = Icons.brightness_6_rounded;

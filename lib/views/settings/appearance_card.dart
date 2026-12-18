@@ -17,6 +17,7 @@ class AppearanceCard extends StatelessWidget {
     required this.settings,
     required this.onUpdate,
     this.wallpaperSeed,
+    this.wallpaperSupported = true,
   });
 
   final Settings settings;
@@ -24,6 +25,9 @@ class AppearanceCard extends StatelessWidget {
 
   /// 已经从桌面壁纸取到的主题色（没有就只显示开关状态）。
   final int? wallpaperSeed;
+
+  /// 平台是否支持壁纸取色（Android/Linux/macOS 不支持，直接不显示这一项）。
+  final bool wallpaperSupported;
 
   @override
   Widget build(BuildContext context) {
@@ -56,22 +60,26 @@ class AppearanceCard extends StatelessWidget {
               ],
             ),
           ),
-          const SettingsDivider(),
-          SettingRow(
-            title: '壁纸取色',
-            subtitle: '从桌面壁纸提取主题色（像安卓 Monet / iOS 壁纸着色）',
-            trailing: AppSwitch(
-              value: settings.wallpaperColor,
-              onChanged: (value) => onUpdate(
-                (current) => current.copyWith(wallpaperColor: value),
+          if (wallpaperSupported) ...[
+            const SettingsDivider(),
+            SettingRow(
+              title: '壁纸取色',
+              subtitle: '从桌面壁纸提取主题色（像安卓 Monet / iOS 壁纸着色）',
+              trailing: AppSwitch(
+                value: settings.wallpaperColor,
+                onChanged: (value) => onUpdate(
+                  (current) => current.copyWith(wallpaperColor: value),
+                ),
               ),
             ),
-          ),
+          ],
           const SettingsDivider(),
           Opacity(
-            opacity: settings.wallpaperColor ? .45 : 1,
+            opacity: wallpaperSupported && settings.wallpaperColor ? .45 : 1,
             child: SettingsLabeledWrap(
-              label: settings.wallpaperColor ? '主色 · 壁纸取色时不用' : '主色',
+              label: wallpaperSupported && settings.wallpaperColor
+                  ? '主色 · 壁纸取色时不用'
+                  : '主色',
               child: Row(
                 children: [
                   if (wallpaperSeed != null) ...[

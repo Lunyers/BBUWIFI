@@ -202,6 +202,7 @@ class _SettingsPageState extends State<SettingsPage> {
             settings: _settings,
             onUpdate: _saveAppearance,
             wallpaperSeed: _app.wallpaperSeed,
+            wallpaperSupported: _app.wallpaperSupported,
           ),
           AboutCard(onOpenRepo: _openRepo),
         ],
