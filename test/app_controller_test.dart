@@ -81,7 +81,7 @@ void main() {
   test('SettingsController 读取默认值并写回仓储', () async {
     final controller = SettingsController(repository);
     await controller.load();
-    expect(controller.settings.serverUrl, 'http://100.100.9.2');
+    expect(controller.settings.serverUrl, 'http://1.1.3.3');
 
     await controller.save(
       const Settings(username: 'u1', password: 'p1', profileId: 'ipad'),

@@ -26,8 +26,8 @@ export 'portal/online_status.dart';
 /// HTTP 细节由 [PortalClient] 负责，本类只保留重试与换绑等流程编排。
 class AuthService {
   AuthService({
-    this.baseUrl = 'http://100.100.9.2',
-    this.wlanAcName = 'GiWiFi_lnsfHG',
+    this.baseUrl = 'http://1.1.3.3',
+    this.wlanAcName = 'BBXYM8',
     this.timeout = const Duration(seconds: 10),
     this.rebindCooldown = const Duration(seconds: 6),
     this.portalCooldown = const Duration(seconds: 6),

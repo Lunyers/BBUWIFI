@@ -24,9 +24,9 @@ void main() {
   test('Settings.fromJson 缺字段回落默认值', () {
     final settings = Settings.fromJson(const <String, Object?>{});
     expect(settings.username, isEmpty);
-    expect(settings.serverUrl, 'http://100.100.9.2');
-    expect(settings.wlanAcName, 'GiWiFi_lnsfHG');
-    expect(settings.profileId, 'pc');
+    expect(settings.serverUrl, 'http://1.1.3.3');
+    expect(settings.wlanAcName, 'BBXYM8');
+    expect(settings.profileId, 'ipad');
     expect(settings.remember, isTrue);
   });
 
@@ -38,7 +38,7 @@ void main() {
     });
     expect(settings.username, isEmpty);
     expect(settings.remember, isTrue);
-    expect(settings.serverUrl, 'http://100.100.9.2');
+    expect(settings.serverUrl, 'http://1.1.3.3');
   });
 
   test('保存后读取，且不留下临时文件', () async {
@@ -90,7 +90,7 @@ void main() {
 
     final repo = SettingsRepository(configDirOverride: dir.path);
     final loaded = await repo.load();
-    expect(loaded.serverUrl, 'http://100.100.9.2');
+    expect(loaded.serverUrl, 'http://1.1.3.3');
 
     await repo.save(const Settings(username: 'u2'));
     final reloaded =
