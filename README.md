@@ -4,6 +4,8 @@
 
 基于 [zhnsanso/giwifi](https://github.com/zhnsanso/giwifi)（MIT）改写：按蚌埠学院门户实测结果适配协议，补齐认证流程里的边界问题与凭据保护，界面重做为液态玻璃 + 壁纸取色。与学校、校园网运营方、GiWiFi 及上游作者均无隶属或官方合作关系。
 
+**关键词**：蚌埠学院 校园网 GiWiFi BBU-WiFi6 WiFi6 认证 登录 客户端 平板 iPad 电脑 多账号 Windows Android
+
 ## 核心功能
 
 - **iPad UA 占平板槽位**：设备类型可选电脑 / 安卓手机 / iPhone / iPad / 自定义 UA，只有 iPad 会被门户判为平板（`device_type=3`），电脑也能占平板位。
